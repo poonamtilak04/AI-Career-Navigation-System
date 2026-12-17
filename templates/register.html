@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | AI Career Navigator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body>
+
+    <div class="auth-page">
+
+        <!-- HEADER -->
+        <header class="auth-header">
+
+            <a href="{{ url_for('auth.login') }}" class="site-logo">
+                <span class="logo-icon">➤</span>
+                <span>AI Career <strong>Navigator</strong></span>
+            </a>
+
+            <div class="header-links">
+                <a href="{{ url_for('auth.login') }}" class="header-login">
+                    Login
+                </a>
+
+                <a href="{{ url_for('auth.register') }}" class="header-signup">
+                    Register
+                </a>
+            </div>
+
+        </header>
+
+        <!-- MAIN CONTENT -->
+        <main class="auth-main">
+
+            <!-- LEFT BRANDING PANEL -->
+            <section class="auth-brand">
+
+                <span class="brand-tagline">
+                    🚀 Your Career Journey Starts Here
+                </span>
+
+                <h1>
+                    Navigate Your<br>
+                    Career with <span>AI</span>
+                </h1>
+
+                <h2>Discover. Develop. Achieve.</h2>
+
+                <p class="brand-description">
+                    Discover your potential, build essential skills,
+                    and get a personalized roadmap for a successful career.
+                </p>
+
+                <!-- FEATURES -->
+                <div class="brand-features">
+
+                    <div class="brand-feature">
+                        <div class="feature-icon">◎</div>
+                        <span>Career<br>Guidance</span>
+                    </div>
+
+                    <div class="brand-feature">
+                        <div class="feature-icon">▥</div>
+                        <span>Skill<br>Analysis</span>
+                    </div>
+
+                    <div class="brand-feature">
+                        <div class="feature-icon">⌖</div>
+                        <span>Personalized<br>Roadmap</span>
+                    </div>
+
+                </div>
+
+                <!-- ILLUSTRATION -->
+                <div class="brand-bottom">
+
+                    <div class="brand-illustration">
+                        🎓
+                        <span>💻</span>
+                        <span>📊</span>
+                    </div>
+
+                    <p>Learn • Grow • Achieve</p>
+
+                </div>
+
+            </section>
+
+            <!-- RIGHT REGISTRATION CARD -->
+            <section class="auth-card">
+
+                <div class="login-logo">➤</div>
+
+                <h1>Create Account</h1>
+
+                <p class="login-subtitle">
+                    Start your career journey with us.
+                </p>
+
+                <!-- FLASH MESSAGES -->
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <p class="flash-message">{{ message }}</p>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <!-- REGISTRATION FORM -->
+                <form action="{{ url_for('auth.register') }}"
+                      method="POST"
+                      id="registerForm">
+
+                    <label>Username</label>
+
+                    <div class="input-group">
+                        <span>👤</span>
+                        <input
+                            type="text"
+                            name="username"
+                            placeholder="Enter your username"
+                            required>
+                    </div>
+
+                    <label>Email Address</label>
+
+                    <div class="input-group">
+                        <span>✉</span>
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required>
+                    </div>
+
+                    <label>Password</label>
+
+                    <div class="input-group">
+                        <span>🔒</span>
+                        <input
+                            type="password"
+                            name="password"
+                            id="password"
+                            placeholder="Minimum 8 characters"
+                            minlength="8"
+                            required>
+                    </div>
+
+                    <label>Confirm Password</label>
+
+                    <div class="input-group">
+                        <span>🔒</span>
+                        <input
+                            type="password"
+                            name="confirm_password"
+                            id="confirm_password"
+                            placeholder="Re-enter your password"
+                            minlength="8"
+                            required>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Create Account <span>→</span>
+                    </button>
+
+                </form>
+
+                <p class="auth-link">
+                    Already have an account?
+                    <a href="{{ url_for('auth.login') }}">Login</a>
+                </p>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- PASSWORD MATCH VALIDATION -->
+    <script>
+        document.getElementById("registerForm").addEventListener("submit", function(event) {
+
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirm_password").value;
+
+            if (password !== confirmPassword) {
+                event.preventDefault();
+                alert("Passwords do not match!");
+            }
+
+        });
+    </script>
+
+</body>
+</html>
+
+

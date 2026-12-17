@@ -1,0 +1,183 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Match & Skill Gap Analysis - AI Career Navigator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/skill_gap.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span>✿</span>
+            <div>
+                <h3>AI Career</h3>
+                <p>Navigator</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="{{ url_for('dashboard.dashboard') }}">▦ &nbsp; Dashboard</a>
+            <a href="{{ url_for('profile.profile_page') }}">● &nbsp; Profile</a>
+            <a href="{{ url_for('resume.resume_page') }}">▤ &nbsp; Resume</a>
+            <a href="{{ url_for('jobs.job_recommendations') }}">▣ &nbsp; Jobs</a>
+            <a href="#" class="selected">◈ &nbsp; Skill Gap</a>
+            <a href="{{ url_for('roadmap.career_roadmap', job_id=job.id) }}">▥ &nbsp; Roadmap</a>
+            <a href="{{ url_for('applications.application_list') }}">▧ &nbsp; Applications</a>
+        </nav>
+
+        <a href="{{ url_for('auth.logout') }}" class="sidebar-logout">
+            ↪ &nbsp; Logout
+        </a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="profile-main">
+
+        <div class="profile-heading">
+            <div>
+                <h1>Job Match & Skill Gap Analysis</h1>
+                <p>See how well you match and what skills you need to improve.</p>
+            </div>
+        </div>
+
+        <!-- Job Match Score -->
+        <section class="information-card match-card">
+
+            <div class="match-circle"
+                 style="--match-angle: {{ gap_analysis.match_percentage * 3.6 }}deg;">
+
+                <div class="match-circle-inner">
+                    <strong>{{ gap_analysis.match_percentage }}%</strong>
+                </div>
+
+            </div>
+
+            <div class="match-details">
+                <span>Job Match Score</span>
+                <h2>{{ gap_analysis.match_percentage }}%</h2>
+                <h3>{{ job.job_title }}</h3>
+                <p>{{ job.company_name }}</p>
+            </div>
+
+        </section>
+
+        <!-- Matched and Missing Skills -->
+        <div class="skills-grid">
+
+            <section class="information-card skills-card">
+
+                <div class="section-heading">
+                    <h3>Matched Skills ({{ gap_analysis.total_matched }})</h3>
+                </div>
+
+                {% if gap_analysis.matched_skills %}
+
+                    {% for skill in gap_analysis.matched_skills %}
+                    <div class="skill-item matched-skill">
+                        <span class="skill-icon">✓</span>
+                        <span>{{ skill }}</span>
+                    </div>
+                    {% endfor %}
+
+                {% else %}
+                    <p class="empty-message">No matching skills identified.</p>
+                {% endif %}
+
+            </section>
+
+            <section class="information-card skills-card">
+
+                <div class="section-heading">
+                    <h3>Missing Skills ({{ gap_analysis.missing_skills|length }})</h3>
+                </div>
+
+                {% if gap_analysis.missing_skills %}
+
+                    {% for skill in gap_analysis.missing_skills %}
+                    <div class="skill-item missing-skill">
+                        <span class="skill-icon">!</span>
+                        <span>{{ skill }}</span>
+                    </div>
+                    {% endfor %}
+
+                {% else %}
+                    <p class="empty-message">No missing skills identified.</p>
+                {% endif %}
+
+            </section>
+
+        </div>
+
+        <!-- Skill Gap Analysis -->
+        <section class="information-card gap-analysis-card">
+
+            <div class="section-heading">
+                <h3>Skill Gap Analysis</h3>
+            </div>
+
+            {% for skill in gap_analysis.matched_skills %}
+            <div class="gap-row">
+
+                <span class="gap-skill-name">{{ skill }}</span>
+
+                <div class="gap-track">
+                    <div class="gap-fill good-fill"></div>
+                </div>
+
+                <span class="gap-status good-status">Matched</span>
+
+            </div>
+            {% endfor %}
+
+            {% for skill in gap_analysis.missing_skills %}
+            <div class="gap-row">
+
+                <span class="gap-skill-name">{{ skill }}</span>
+
+                <div class="gap-track">
+                    <div class="gap-fill learning-fill"></div>
+                </div>
+
+                <span class="gap-status learning-status">Needs Learning</span>
+
+            </div>
+            {% endfor %}
+
+            {% if not gap_analysis.matched_skills and not gap_analysis.missing_skills %}
+                <p class="empty-message">No skill information available.</p>
+            {% endif %}
+
+        </section>
+
+        <!-- Action Buttons -->
+        <div class="skill-gap-actions">
+
+           <a href="{{ url_for('roadmap.career_roadmap', job_id=job.id) }}" class="edit-btn">
+    View Learning Roadmap
+</a>
+
+            <a href="{{ url_for('jobs.job_recommendations') }}"
+               class="back-btn">
+                Back to Job Recommendations
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+

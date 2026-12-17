@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis - AI Career Navigator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/resume.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span>✿</span>
+            <div>
+                <h3>AI Career</h3>
+                <p>Navigator</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="/profile">▦ &nbsp; Dashboard</a>
+            <a href="/profile">● &nbsp; Profile</a>
+            <a href="/resume" class="selected">▤ &nbsp; Resume</a>
+            <a href="#">▣ &nbsp; Jobs</a>
+            <a href="#">◈ &nbsp; Skill Gap</a>
+            <a href="#">▥ &nbsp; Roadmap</a>
+            <a href="#">▧ &nbsp; Applications</a>
+            <a href="#">⚙ &nbsp; Settings</a>
+        </nav>
+
+        <a href="/logout" class="sidebar-logout">↪ &nbsp; Logout</a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="profile-main">
+
+        <div class="profile-heading">
+            <div>
+                <h1>Resume Analysis</h1>
+                <p>Upload your resume and discover your career readiness</p>
+            </div>
+        </div>
+
+        <!-- Upload Card -->
+        <section class="information-card">
+
+            <div class="section-heading">
+                <h3>Upload Your Resume</h3>
+            </div>
+
+            <div style="text-align:center; padding:35px 15px;">
+
+                <div style="font-size:55px; margin-bottom:15px;">
+                    📄
+                </div>
+
+                <h3 style="color:#142b52; margin-bottom:10px;">
+                    Upload Your Latest Resume
+                </h3>
+
+                <p style="color:#8993a2; margin-bottom:22px;">
+                    Upload your resume in PDF format for AI-powered analysis.
+                </p>
+
+                <form action="/resume/upload"
+                      method="POST"
+                      enctype="multipart/form-data">
+
+                    <input
+                        type="file"
+                        name="resume"
+                        accept=".pdf,application/pdf"
+                        required
+                        style="max-width:350px; margin:0 auto 20px; display:block;"
+                    >
+
+                    <button type="submit" class="edit-btn">
+                        Upload and Analyse
+                    </button>
+
+                </form>
+
+                <p style="font-size:12px; color:#8993a2; margin-top:15px;">
+                    Supported format: PDF
+                </p>
+
+            </div>
+
+        </section>
+
+       
+
+        <!-- AI Resume Analysis -->
+        <section class="information-card">
+
+            <div class="section-heading">
+                <h3>AI Resume Analysis</h3>
+            </div>
+
+            {% if analysis %}
+
+            <!-- Resume Score -->
+            <div style="margin-bottom:25px;">
+
+                <span>Resume Score</span>
+
+                <h3 style="color:#142b52; margin-top:8px;">
+                    {{ analysis.score }} / 100
+                </h3>
+
+                <progress
+                    value="{{ analysis.score }}"
+                    max="100"
+                    style="width:100%; height:14px; accent-color:#3478d4;">
+                </progress>
+
+            </div>
+
+            <!-- Resume Analysis Boxes -->
+<div class="resume-result-grid">
+
+    <div class="resume-result-box">
+        <div class="result-icon">🎯</div>
+        <span>Skills Found</span>
+        <strong>{{ analysis.total_skills }}</strong>
+    </div>
+
+    <div class="resume-result-box">
+        <div class="result-icon">💼</div>
+        <span>Experience</span>
+        <strong>{{ analysis.experience }}</strong>
+    </div>
+
+    <div class="resume-result-box">
+        <div class="result-icon">🎓</div>
+        <span>Education</span>
+        <strong>{{ analysis.education }}</strong>
+    </div>
+
+    <div class="resume-result-box">
+        <div class="result-icon">🏆</div>
+        <span>Certifications</span>
+        <strong>{{ analysis.certifications }}</strong>
+    </div>
+
+</div>
+
+            <!-- Skills Found -->
+            <div style="margin-top:25px;">
+
+                <h3 style="color:#142b52; margin-bottom:15px;">
+                    Skills Found in Your Resume
+                </h3>
+
+                {% if analysis.skills %}
+
+                    {% for skill in analysis.skills %}
+
+                        <span style="
+                            display:inline-block;
+                            background:#e8f0ff;
+                            color:#2457a7;
+                            padding:8px 14px;
+                            border-radius:20px;
+                            margin:5px;
+                            font-size:13px;
+                        ">
+                            {{ skill }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No matching skills were identified.</p>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Missing Skills -->
+            <div style="margin-top:30px;">
+
+                <h3 style="color:#142b52; margin-bottom:15px;">
+                    Missing Recommended Skills
+                </h3>
+
+                {% if analysis.missing_skills %}
+
+                    {% for skill in analysis.missing_skills %}
+
+                        <span style="
+                            display:inline-block;
+                            background:#fff0e8;
+                            color:#c56a32;
+                            padding:8px 14px;
+                            border-radius:20px;
+                            margin:5px;
+                            font-size:13px;
+                        ">
+                            {{ skill }}
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>All recommended skills were identified!</p>
+
+                {% endif %}
+
+            </div>
+
+            <!-- Improvement Suggestions -->
+            <div style="margin-top:30px;">
+
+                <h3 style="color:#142b52; margin-bottom:15px;">
+                    Resume Improvement Suggestions
+                </h3>
+
+                {% for suggestion in analysis.suggestions %}
+
+                    <div style="
+                        background:#f4f7fc;
+                        padding:14px;
+                        border-radius:8px;
+                        margin-bottom:10px;
+                        color:#46546a;
+                    ">
+                        ✓ {{ suggestion }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <p style="color:#8993a2;">
+                Upload your resume to view your analysis.
+            </p>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Future Analysis Features -->
+        <section class="information-card">
+
+            <div class="section-heading">
+                <h3>What Will AI Analyse?</h3>
+            </div>
+
+            <div class="information-grid">
+
+                <div>
+                    <span>01</span>
+                    <strong>Technical Skills</strong>
+                </div>
+
+                <div>
+                    <span>02</span>
+                    <strong>Education and Qualifications</strong>
+                </div>
+
+                <div>
+                    <span>03</span>
+                    <strong>Work Experience and Projects</strong>
+                </div>
+
+                <div>
+                    <span>04</span>
+                    <strong>Missing Skills and Improvements</strong>
+                </div>
+
+            </div>
+
+        </section>
+        {% if resume %}
+<section class="information-card">
+    <div class="section-heading">
+        <h3>Uploaded Resume</h3>
+    </div>
+
+    <p><strong>File:</strong> {{ resume.filename }}</p>
+
+    <p><strong>Uploaded:</strong>
+        {{ resume.uploaded_at.strftime('%d %B %Y, %I:%M %p') }}
+    </p>
+</section>
+{% endif %}
+
+    </main>
+
+</div>
+
+</body>
+</html>
+

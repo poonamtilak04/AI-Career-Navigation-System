@@ -1,0 +1,148 @@
+
+{% extends "base.html" %}
+
+{% block title %}Job Recommendations - AI Career Navigator{% endblock %}
+
+{% block content %}
+
+<div class="profile-heading">
+    <div>
+        <h1>Job Recommendations</h1>
+        <p>Discover opportunities that match your skills and career interests</p>
+    </div>
+</div>
+
+<section class="information-card">
+
+    <div class="section-heading">
+        <h3>Recommended Jobs</h3>
+    </div>
+
+    {% if recommendations %}
+
+        {% for item in recommendations %}
+
+        <div style="border:1px solid #e5eaf2; padding:22px; border-radius:12px; margin-bottom:20px;">
+
+            <h3 style="color:#142b52; margin-bottom:8px;">
+                {{ item.job.job_title }}
+            </h3>
+
+            <p style="color:#64748b; margin-bottom:8px;">
+                {{ item.job.company_name }}
+            </p>
+
+            <p style="color:#64748b; margin-bottom:15px;">
+                📍 {{ item.job.location or 'Location not specified' }}
+                &nbsp; | &nbsp;
+                {{ item.job.job_type or 'Job type not specified' }}
+            </p>
+
+            <div style="margin-bottom:15px;">
+                <strong style="color:#2457a7;">
+                    {{ item.match_percentage }}% Skill Match
+                </strong>
+
+                <progress value="{{ item.match_percentage }}"
+                          max="100"
+                          style="width:100%; height:12px; accent-color:#3478d4;">
+                </progress>
+            </div>
+
+            <div style="margin-bottom:15px;">
+                <strong>Matching Skills:</strong>
+
+                {% if item.matched_skills %}
+                    <p style="margin-top:8px;">
+                        {% for skill in item.matched_skills %}
+                            <span style="display:inline-block; background:#e8f0ff; color:#2457a7; padding:6px 12px; border-radius:20px; margin:4px;">
+                                {{ skill }}
+                            </span>
+                        {% endfor %}
+                    </p>
+                {% else %}
+                    <p style="color:#8993a2;">No matching skills identified.</p>
+                {% endif %}
+            </div>
+
+            <div style="margin-bottom:15px;">
+                <strong>Skills to Improve:</strong>
+
+                {% if item.missing_skills %}
+                    <p style="margin-top:8px;">
+                        {% for skill in item.missing_skills %}
+                            <span style="display:inline-block; background:#fff0e8; color:#c56a32; padding:6px 12px; border-radius:20px; margin:4px;">
+                                {{ skill }}
+                            </span>
+                        {% endfor %}
+                    </p>
+                {% else %}
+                    <p style="color:#16845b;">
+                        You have all the listed required skills!
+                    </p>
+                {% endif %}
+            </div>
+
+            {% if item.job.description %}
+                <p style="color:#64748b; margin-bottom:12px;">
+                    {{ item.job.description }}
+                </p>
+            {% endif %}
+
+            <a href="{{ url_for('skill_gap.skill_gap_analysis', job_id=item.job.id) }}"
+               class="edit-btn"
+               style="display:inline-block; text-decoration:none; margin-top:15px;">
+                Analyse Skill Gap
+            </a>
+
+            <a href="{{ url_for('roadmap.career_roadmap', job_id=item.job.id) }}"
+   class="edit-btn"
+   style="display:inline-block; text-decoration:none; margin-top:15px;">
+    🎓 View Learning Roadmap
+</a>
+
+            <form action="{{ url_for('applications.add_application', job_id=item.job.id) }}"
+                  method="POST"
+                  style="margin-top:12px;">
+
+                <button type="submit" class="edit-btn">
+                    Add to My Applications
+                </button>
+
+            </form>
+
+            <p style="color:#64748b;">
+                <strong>Experience:</strong>
+                {{ item.job.experience_level or 'Not specified' }}
+            </p>
+
+            <p style="color:#64748b; margin-top:5px;">
+                <strong>Salary:</strong>
+                {{ item.job.salary or 'Not specified' }}
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div style="text-align:center; padding:40px 15px;">
+            <div style="font-size:50px; margin-bottom:15px;">💼</div>
+
+            <h3 style="color:#142b52; margin-bottom:10px;">
+                No Job Recommendations Yet
+            </h3>
+
+            <p style="color:#8993a2;">
+                Job recommendations will appear here once job opportunities
+                are added to the system.
+            </p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
+

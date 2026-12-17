@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Learning Roadmap - AI Career Navigator</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/roadmap.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-brand">
+            <span>✿</span>
+            <div>
+                <h3>AI Career</h3>
+                <p>Navigator</p>
+            </div>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="/dashboard">▦ &nbsp; Dashboard</a>
+            <a href="/profile">● &nbsp; Profile</a>
+            <a href="/resume">▤ &nbsp; Resume</a>
+            <a href="/jobs">▣ &nbsp; Jobs</a>
+            <a href="/jobs">◈ &nbsp; Skill Gap</a>
+            <a href="#" class="selected">▥ &nbsp; Roadmap</a>
+            <a href="/applications">▧ &nbsp; Applications</a>
+            <a href="/settings">⚙ &nbsp; Settings</a>
+        </nav>
+
+        <a href="/logout" class="sidebar-logout">↪ &nbsp; Logout</a>
+
+    </aside>
+
+    <main class="profile-main">
+
+        <div class="profile-heading">
+            <div>
+                <h1>Career Learning Roadmap</h1>
+                <p>Your step-by-step plan to develop job-ready skills</p>
+            </div>
+        </div>
+
+        <!-- Selected Career Goal -->
+
+        <section class="information-card career-goal-card">
+
+            <div class="goal-icon">🎯</div>
+
+            <div>
+                <span class="goal-label">YOUR SELECTED CAREER GOAL</span>
+                <h2>{{ job.job_title }}</h2>
+                <p>{{ job.company_name }}</p>
+            </div>
+
+        </section>
+
+        <!-- Start Learning Section -->
+
+        {% if roadmap %}
+
+            {% if not progress %}
+
+                <section class="information-card start-roadmap-card">
+
+                    <div>
+                        <h3>Ready to Start Learning?</h3>
+                        <p>Start your learning journey and track your progress step by step.</p>
+                    </div>
+
+                    <form method="POST"
+                          action="{{ url_for('roadmap.career_roadmap', job_id=job.id) }}">
+
+                        <button type="submit" class="start-roadmap-btn">
+                            🚀 Start Learning
+                        </button>
+
+                    </form>
+
+                </section>
+
+            {% else %}
+
+                <section class="information-card started-roadmap-card">
+
+                    <h3>✓ Learning Roadmap Started</h3>
+
+                    <p>Your learning progress is now being tracked.</p>
+
+                    <strong>
+                        {{ progress.completed_steps }} / {{ progress.total_steps }}
+                        Steps Completed
+                    </strong>
+
+                </section>
+
+            {% endif %}
+
+        {% endif %}
+
+        <!-- Learning Roadmap -->
+
+        <section class="information-card roadmap-card">
+
+            <div class="section-heading">
+                <h3>Your Learning Roadmap</h3>
+            </div>
+
+            {% if roadmap %}
+
+                <p class="roadmap-description">
+                    Follow these learning steps to develop the skills required for your selected job.
+                </p>
+
+                <div class="roadmap-timeline">
+
+                    {% for item in roadmap %}
+
+                        <div class="roadmap-step">
+
+                            <div class="step-number">
+                                {{ item.step }}
+                            </div>
+
+                            <div class="step-content">
+
+                                <div class="step-header">
+
+                                    <div>
+                                        <span class="step-label">
+                                            LEARNING STEP {{ item.step }}
+                                        </span>
+
+                                        <h3>{{ item.skill }}</h3>
+                                    </div>
+
+                                    <span class="step-status">
+                                        {{ item.status }}
+                                    </span>
+
+                                </div>
+
+                                <div class="step-duration">
+                                    <span>🕒</span>
+                                    <strong>Estimated Duration:</strong>
+                                    {{ item.duration }}
+                                </div>
+
+                                <h4>Learning Activities</h4>
+
+                                <div class="activities-list">
+
+                                    {% for activity in item.activities %}
+
+                                        <div class="activity-item">
+                                            <span class="activity-check">✓</span>
+                                            <span>{{ activity }}</span>
+                                        </div>
+
+                                    {% endfor %}
+
+                                </div>
+
+                                <!-- Mark Learning Step Completed -->
+
+                                {% if progress %}
+
+                                    {% if item.status != "Completed" %}
+
+                                        <form method="POST"
+                                              action="{{ url_for('roadmap.complete_roadmap_step', job_id=job.id, step_number=item.step) }}"
+                                              class="complete-step-form">
+
+                                            <button type="submit" class="complete-step-btn">
+                                                ✓ Mark as Completed
+                                            </button>
+
+                                        </form>
+
+                                    {% else %}
+
+                                        <div class="completed-message">
+                                            ✓ This learning step is completed!
+                                        </div>
+
+                                    {% endif %}
+
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="no-roadmap">
+
+                    <div class="no-roadmap-icon">🏆</div>
+
+                    <h3>No Learning Gaps Found!</h3>
+
+                    <p>
+                        Your resume matches all the listed required skills for this job.
+                        Keep practising and improving your knowledge!
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Back Button -->
+
+        <div class="roadmap-actions">
+
+            <a href="/jobs" class="edit-btn">
+                ← Back to Job Recommendations
+            </a>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+</html>
+
+

@@ -1,0 +1,643 @@
+
+{% extends "base.html" %}
+{% set active_page = "dashboard" %}
+
+{% block title %}Dashboard - AI Career Navigator{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='css/dashboard.css') }}">
+
+<style>
+    .welcome-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 28px;
+    }
+
+    .welcome-header h1 {
+        font-size: 27px;
+        color: #1E293B;
+        margin-bottom: 8px;
+    }
+
+    .welcome-header p {
+        color: #687280;
+        font-size: 14px;
+    }
+
+    .welcome-tag {
+        background: #DBEAFE;
+        color: #2563EB;
+        padding: 10px 15px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: bold;
+    }
+
+    .dashboard-stats {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+        margin-bottom: 25px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 22px;
+        transition: 0.25s;
+    }
+
+    .stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(30, 41, 59, 0.08);
+    }
+
+    .stat-card h3 {
+        color: #687280;
+        font-size: 13px;
+        font-weight: 500;
+        margin-bottom: 14px;
+    }
+
+    .stat-card p {
+        color: #1E293B;
+        font-size: 29px;
+        font-weight: bold;
+    }
+
+    .stat-icon {
+        font-size: 23px;
+        margin-bottom: 12px;
+    }
+
+    .information-card {
+        background: white;
+        border: 1px solid #E2E8F0;
+        border-radius: 12px;
+        padding: 24px;
+        margin-bottom: 24px;
+    }
+
+    .information-card h2 {
+        color: #1E293B;
+        font-size: 19px;
+        margin-bottom: 9px;
+    }
+
+    .information-card > p {
+        color: #687280;
+        font-size: 13px;
+        margin-bottom: 22px;
+    }
+
+    .analytics-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr;
+        gap: 22px;
+        margin-bottom: 24px;
+    }
+
+    .chart-item {
+        display: grid;
+        grid-template-columns: 105px 1fr 25px;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+        font-size: 13px;
+        color: #687280;
+    }
+
+    .chart-track {
+        height: 11px;
+        background: #E2E8F0;
+        border-radius: 20px;
+        overflow: hidden;
+    }
+
+    .chart-fill {
+        height: 100%;
+        width: 0;
+        border-radius: 20px;
+        transition: width 1s ease;
+    }
+
+    .applied-fill { background: #2563EB; }
+    .review-fill { background: #F5BE0B; }
+    .interview-fill { background: #8B5CF6; }
+    .selected-fill { background: #108981; }
+    .rejected-fill { background: #EF4444; }
+
+    .chart-item strong {
+        color: #1E293B;
+    }
+
+    .career-progress {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .career-progress-circle {
+        width: 155px;
+        height: 155px;
+        border-radius: 50%;
+        background: conic-gradient(
+            #2563EB 0deg,
+            #2563EB var(--progress-angle, 0deg),
+            #E2E8F0 var(--progress-angle, 0deg),
+            #E2E8F0 360deg
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .career-progress-circle::before {
+        content: "";
+        position: absolute;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background: white;
+    }
+
+    .career-progress-circle span {
+        position: relative;
+        z-index: 1;
+        color: #1E293B;
+        font-size: 27px;
+        font-weight: bold;
+    }
+
+    .career-progress h3 {
+        color: #1E293B;
+        margin-bottom: 8px;
+    }
+
+    .career-progress p {
+        color: #687280;
+        font-size: 13px;
+    }
+
+    .recent-application {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        padding: 17px 0;
+        border-bottom: 1px solid #E2E8F0;
+    }
+
+    .recent-application:last-child {
+        border-bottom: none;
+    }
+
+    .recent-application strong {
+        color: #1E293B;
+        font-size: 14px;
+    }
+
+    .recent-application p {
+        color: #687280;
+        font-size: 13px;
+        margin-top: 5px;
+    }
+
+    .status-label {
+        background: #DBEAFE;
+        color: #2563EB;
+        padding: 7px 12px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: bold;
+        white-space: nowrap;
+    }
+
+    .progress-container {
+        height: 12px;
+        background: #E2E8F0;
+        border-radius: 20px;
+        overflow: hidden;
+        margin: 15px 0;
+    }
+
+    .progress-bar {
+        height: 100%;
+        width: 0;
+        background: #2563EB;
+        border-radius: 20px;
+        transition: width 1s ease;
+    }
+
+    .resume-score {
+        font-size: 27px;
+        color: #2563EB;
+        font-weight: bold;
+        margin-bottom: 10px;
+    }
+
+    .dashboard-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .dashboard-btn {
+        display: inline-block;
+        background: #2563EB;
+        color: white;
+        padding: 11px 17px;
+        text-decoration: none;
+        border-radius: 7px;
+        font-size: 13px;
+        font-weight: bold;
+        transition: 0.2s;
+        margin-top: 12px;
+    }
+
+    .dashboard-btn:hover {
+        background: #1D4ED8;
+        transform: translateY(-2px);
+    }
+
+    .opportunity-number {
+        color: #108981;
+        font-size: 25px;
+        font-weight: bold;
+        margin: 15px 0;
+    }
+
+
+.learning-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.learning-stat {
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.learning-stat span {
+    display: block;
+    color: #687280;
+    font-size: 13px;
+    margin-bottom: 10px;
+}
+
+.learning-stat strong {
+    color: #1E293B;
+    font-size: 25px;
+}
+
+.learning-progress-track {
+    height: 12px;
+    background: #E2E8F0;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 18px 0 10px;
+}
+
+.learning-progress-fill {
+    height: 100%;
+    background: #108981;
+    border-radius: 20px;
+}
+
+.learning-progress-text {
+    color: #687280;
+    font-size: 13px;
+}
+
+@media (max-width: 550px) {
+    .learning-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+    @media (max-width: 950px) {
+        .dashboard-stats {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .analytics-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 550px) {
+        .dashboard-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .welcome-header h1 {
+            font-size: 23px;
+        }
+
+        .information-card {
+            padding: 17px;
+        }
+
+        .chart-item {
+            grid-template-columns: 85px 1fr 20px;
+            gap: 7px;
+            font-size: 12px;
+        }
+
+        .recent-application {
+            align-items: flex-start;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+
+<div class="welcome-header">
+    <div>
+        <h1>Welcome back, {{ username }}! 👋</h1>
+        <p>Here's an overview of your career journey and job readiness.</p>
+    </div>
+
+    <span class="welcome-tag">✦ Candidate Dashboard</span>
+</div>
+
+<!-- Statistics -->
+<div class="dashboard-stats">
+
+    <div class="stat-card">
+        <div class="stat-icon">📁</div>
+        <h3>Total Applications</h3>
+        <p>{{ total_applications }}</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">⏳</div>
+        <h3>Under Review</h3>
+        <p>{{ under_review }}</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🎯</div>
+        <h3>Interviews</h3>
+        <p>{{ interviews }}</p>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon">🏆</div>
+        <h3>Selected</h3>
+        <p>{{ selected }}</p>
+    </div>
+
+</div>
+
+<!-- Analytics -->
+<div class="analytics-grid">
+
+    <section class="information-card">
+        <h2>Application Status Overview</h2>
+        <p>Monitor the progress of your job applications.</p>
+
+        <div class="status-chart">
+
+            <div class="chart-item">
+                <span>Applied</span>
+                <div class="chart-track">
+                    <div class="chart-fill applied-fill"
+                         data-count="{{ applied }}"></div>
+                </div>
+                <strong>{{ applied }}</strong>
+            </div>
+
+            <div class="chart-item">
+                <span>Under Review</span>
+                <div class="chart-track">
+                    <div class="chart-fill review-fill"
+                         data-count="{{ under_review }}"></div>
+                </div>
+                <strong>{{ under_review }}</strong>
+            </div>
+
+            <div class="chart-item">
+                <span>Interviews</span>
+                <div class="chart-track">
+                    <div class="chart-fill interview-fill"
+                         data-count="{{ interviews }}"></div>
+                </div>
+                <strong>{{ interviews }}</strong>
+            </div>
+
+            <div class="chart-item">
+                <span>Selected</span>
+                <div class="chart-track">
+                    <div class="chart-fill selected-fill"
+                         data-count="{{ selected }}"></div>
+                </div>
+                <strong>{{ selected }}</strong>
+            </div>
+
+            <div class="chart-item">
+                <span>Rejected</span>
+                <div class="chart-track">
+                    <div class="chart-fill rejected-fill"
+                         data-count="{{ rejected }}"></div>
+                </div>
+                <strong>{{ rejected }}</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="information-card">
+        <h2>Career Progress</h2>
+        <p>Your current selection progress.</p>
+
+        <div class="career-progress">
+
+            <div class="career-progress-circle">
+                <span>
+                    {{ ((selected / total_applications) * 100) | int
+                       if total_applications > 0 else 0 }}%
+                </span>
+            </div>
+
+            <h3>Selection Progress</h3>
+            <p>Percentage of applications resulting in selection.</p>
+
+        </div>
+    </section>
+
+</div>
+
+<!-- Learning Progress -->
+<section class="information-card">
+
+    <h2>Learning Progress 📚</h2>
+    <p>Track your progress towards developing job-ready skills.</p>
+
+    <div class="learning-stats">
+
+        <div class="learning-stat">
+            <span>Roadmaps Started</span>
+            <strong>{{ total_roadmaps }}</strong>
+        </div>
+
+        <div class="learning-stat">
+            <span>Completed Roadmaps</span>
+            <strong>{{ completed_roadmaps }}</strong>
+        </div>
+
+        <div class="learning-stat">
+            <span>Steps Completed</span>
+            <strong>{{ completed_learning_steps }}/{{ total_learning_steps }}</strong>
+        </div>
+
+    </div>
+
+    <h3>Overall Learning Progress</h3>
+
+    <div class="learning-progress-track">
+    <div class="learning-progress-fill"
+         data-progress="{{ learning_progress | default(0) | int }}">
+    </div>
+</div>
+    <p class="learning-progress-text">
+        {{ learning_progress }}% of your learning steps completed.
+    </p>
+
+    <a href="{{ url_for('jobs.job_recommendations') }}"
+       class="dashboard-btn">
+        Continue Learning
+    </a>
+
+</section>
+
+<!-- Recent Applications -->
+<section class="information-card">
+    <h2>Recent Applications</h2>
+    <p>Your five latest job applications.</p>
+
+    {% if recent_applications %}
+
+        {% for application in recent_applications %}
+
+            <div class="recent-application">
+                <div>
+                    <strong>{{ application.job.job_title }}</strong>
+                    <p>{{ application.job.company_name }}</p>
+                </div>
+
+                <span class="status-label">
+                    {{ application.status }}
+                </span>
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>You haven't added any job applications yet.</p>
+
+        <a href="{{ url_for('jobs.job_recommendations') }}"
+           class="dashboard-btn">
+            Explore Jobs
+        </a>
+
+    {% endif %}
+</section>
+
+<!-- Resume Overview -->
+<section class="information-card">
+
+    <h2>Resume Overview 📄</h2>
+    <p>Your latest resume analysis score.</p>
+
+    <div class="progress-container">
+        <div class="progress-bar"
+             data-score="{{ resume_score }}">
+        </div>
+    </div>
+
+    <div class="resume-score">{{ resume_score }}%</div>
+
+    {% if resume_score == 0 %}
+        <p>Upload your resume to see your analysis score.</p>
+    {% else %}
+        <p>Keep improving your skills and updating your resume.</p>
+    {% endif %}
+
+    <a href="{{ url_for('resume.resume_page') }}"
+       class="dashboard-btn">
+        View Resume Analysis
+    </a>
+
+</section>
+
+<!-- Career Opportunities -->
+<section class="information-card">
+
+    <h2>Career Opportunities 💼</h2>
+    <p>Currently available jobs in the system.</p>
+
+    <div class="opportunity-number">{{ total_jobs }} Jobs</div>
+
+    <a href="{{ url_for('jobs.job_recommendations') }}"
+       class="dashboard-btn">
+        Explore Recommended Jobs
+    </a>
+
+</section>
+
+<!-- Quick Actions -->
+<section class="information-card">
+
+    <h2>Quick Actions ⚡</h2>
+    <p>Continue working towards your career goals.</p>
+
+    <div class="dashboard-actions">
+
+        <a href="{{ url_for('profile.profile_page') }}"
+           class="dashboard-btn">
+            Update Profile
+        </a>
+
+        <a href="{{ url_for('applications.application_list') }}"
+           class="dashboard-btn">
+            Track Applications
+        </a>
+
+        <a href="{{ url_for('resume.resume_page') }}"
+           class="dashboard-btn">
+            Analyse Resume
+        </a>
+
+        <a href="{{ url_for('jobs.job_recommendations') }}"
+           class="dashboard-btn">
+            Find Jobs
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}" defer></script>
+{% endblock %}
+

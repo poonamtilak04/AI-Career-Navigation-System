@@ -1,0 +1,573 @@
+
+/* =====================================
+   AI CAREER NAVIGATOR - AUTH DESIGN
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #f4f7ff;
+    color: #172554;
+}
+
+.auth-page {
+    min-height: 100vh;
+    width: 100%;
+    background: #ffffff;
+}
+
+/* HEADER */
+
+.auth-header {
+    height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6%;
+    background: #10264d;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.site-logo strong {
+    color: #54b9ff;
+}
+
+
+
+.logo-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #e8f3ff;
+    color: #0879e8;
+    border-radius: 50%;
+    font-size: 27px;
+}
+
+.header-links {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.header-links a {
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 11px 25px;
+    border-radius: 25px;
+}
+
+.header-login {
+    color: #ffffff;
+}
+
+.header-login.active {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.header-signup {
+    color: #ffffff;
+    border: 1px solid #ffffff;
+}
+/* MAIN LAYOUT */
+
+.auth-main {
+    min-height: calc(100vh - 90px);
+    display: grid;
+    grid-template-columns: 58% 42%;
+}
+
+/* LEFT BRANDING */
+
+.auth-brand {
+    background: linear-gradient(145deg, #10264d, #174c91);
+    color: #ffffff;
+    padding: 65px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+.auth-brand::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(64, 155, 255, 0.10);
+    right: -150px;
+    top: 20px;
+}
+
+.brand-tagline {
+    display: inline-block;
+    width: fit-content;
+    background: rgba(47, 145, 255, 0.18);
+    border: 1px solid rgba(130, 190, 255, 0.25);
+    padding: 10px 18px;
+    border-radius: 25px;
+    color: #bde3ff;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.auth-brand h1 {
+    font-size: clamp(38px, 4.2vw, 61px);
+    line-height: 1.12;
+    font-weight: 750;
+    margin-bottom: 22px;
+}
+
+.auth-brand h1 span {
+    color: #54b9ff;
+}
+
+.auth-brand h2 {
+    font-size: 25px;
+    color: #c9ddff;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.brand-description {
+    max-width: 540px;
+    color: #d2def1;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* FEATURES */
+
+.brand-features {
+    display: flex;
+    gap: 0;
+    margin-top: 42px;
+    max-width: 540px;
+}
+
+.brand-feature {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    text-align: center;
+    padding: 0 12px;
+    border-right: 1px solid rgba(255,255,255,0.2);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.brand-feature:last-child {
+    border-right: none;
+}
+
+.feature-icon {
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: rgba(57, 157, 255, 0.15);
+    color: #53c1ff;
+    font-size: 32px;
+}
+
+/* BRAND ILLUSTRATION */
+
+.brand-bottom {
+    margin-top: 35px;
+    text-align: center;
+}
+
+.brand-illustration {
+    min-height: 125px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    font-size: 65px;
+    background: linear-gradient(
+        to top,
+        rgba(58, 139, 255, 0.16),
+        transparent
+    );
+    border-radius: 20px;
+}
+
+.brand-illustration span {
+    font-size: 55px;
+}
+
+.brand-bottom p {
+    margin-top: 12px;
+    color: #c6dfff;
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+/* RIGHT LOGIN CARD */
+
+.auth-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-self: center;
+    width: min(90%, 520px);
+    margin: 35px auto;
+    padding: 35px 38px;
+    background: #ffffff;
+    border: 1px solid #e6ebf5;
+    border-radius: 24px;
+    box-shadow: 0 12px 40px rgba(34, 76, 140, 0.10);
+    text-align: center;
+}
+
+.login-logo {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    background: #eaf4ff;
+    color: #0879ed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    margin: 0 auto 18px;
+}
+
+.auth-card h1 {
+    font-size: 31px;
+    color: #142b55;
+    margin-bottom: 8px;
+}
+
+.login-subtitle {
+    color: #64748b;
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+/* FORM */
+
+.auth-card form {
+    text-align: left;
+}
+
+.auth-card form > label {
+    display: block;
+    color: #20385f;
+    font-size: 14px;
+    font-weight: 600;
+    margin: 18px 0 9px;
+}
+
+.input-group {
+    height: 53px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border: 1px solid #d4dff0;
+    border-radius: 13px;
+    padding: 0 14px;
+    background: #ffffff;
+}
+
+.input-group:focus-within {
+    border-color: #2585ee;
+    box-shadow: 0 0 0 3px rgba(37, 133, 238, 0.10);
+}
+
+.input-group > span {
+    font-size: 19px;
+    color: #193968;
+}
+
+.input-group input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    color: #172554;
+}
+
+.input-group input::placeholder {
+    color: #94a8c9;
+}
+
+/* REMEMBER AND FORGOT */
+
+.auth-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 19px 0 23px;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #344968;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.remember-option input {
+    accent-color: #1678ed;
+    width: 17px;
+    height: 17px;
+}
+
+.auth-options a {
+    color: #0879ed;
+    font-size: 13px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* LOGIN BUTTON */
+
+.login-button {
+    width: 100%;
+    height: 54px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(90deg, #1268ed, #1595ed);
+    color: white;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-button:hover {
+    background: linear-gradient(90deg, #0c55cc, #087edb);
+    transform: translateY(-1px);
+}
+
+.login-button span {
+    margin-left: 8px;
+}
+
+/* DIVIDER */
+
+.auth-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: #8292aa;
+    font-size: 13px;
+    margin: 23px 0;
+}
+
+.auth-divider span {
+    flex: 1;
+    height: 1px;
+    background: #dce4f0;
+}
+
+/* SOCIAL BUTTONS */
+
+.social-btn {
+    width: 100%;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    background: #ffffff;
+    border: 1px solid #d4dff0;
+    border-radius: 13px;
+    margin-bottom: 12px;
+    color: #1c3155;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.social-btn:hover {
+    background: #f4f8ff;
+    border-color: #8dbcf2;
+}
+
+.google-logo {
+    font-size: 21px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    background: conic-gradient(
+        from -45deg,
+        #4285F4 0deg 90deg,
+        #34A853 90deg 180deg,
+        #FBBC05 180deg 270deg,
+        #EA4335 270deg 360deg
+    );
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.microsoft-logo {
+    display: grid;
+    grid-template-columns: 8px 8px;
+    grid-template-rows: 8px 8px;
+    gap: 2px;
+}
+
+.microsoft-logo span:nth-child(1) {
+    background: #f25022;
+}
+
+.microsoft-logo span:nth-child(2) {
+    background: #7fba00;
+}
+
+.microsoft-logo span:nth-child(3) {
+    background: #00a4ef;
+}
+
+.microsoft-logo span:nth-child(4) {
+    background: #ffb900;
+}
+
+/* REGISTER LINK */
+
+.auth-link {
+    margin-top: 20px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.auth-link a {
+    color: #0879ed;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/* FLASH MESSAGE */
+
+.flash-message {
+    background: #fff0f0;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    padding: 10px;
+    margin-bottom: 12px;
+    font-size: 13px;
+    text-align: left;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 950px) {
+    .auth-main {
+        grid-template-columns: 50% 50%;
+    }
+
+    .auth-brand {
+        padding: 45px 7%;
+    }
+
+    .auth-card {
+        padding: 30px 25px;
+    }
+
+    .auth-brand h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 700px) {
+    .auth-header {
+        height: 75px;
+        padding: 0 5%;
+    }
+
+    .site-logo {
+        font-size: 17px;
+    }
+
+    .header-links {
+        gap: 5px;
+    }
+
+    .header-links a {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+    .auth-main {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .auth-brand {
+        padding: 45px 7%;
+    }
+
+    .auth-brand h1 {
+        font-size: 39px;
+    }
+
+    .brand-features {
+        margin-top: 30px;
+    }
+
+    .brand-bottom {
+        margin-top: 25px;
+    }
+
+    .auth-card {
+        width: 90%;
+        max-width: 480px;
+        margin: 30px auto;
+        padding: 30px 22px;
+    }
+}
+
+@media (max-width: 400px) {
+    .site-logo {
+        font-size: 14px;
+        gap: 6px;
+    }
+
+    .logo-icon {
+        width: 34px;
+        height: 34px;
+    }
+
+    .auth-options {
+        align-items: flex-start;
+    }
+
+    .auth-options a,
+    .remember-option {
+        font-size: 11px;
+    }
+}
+
+

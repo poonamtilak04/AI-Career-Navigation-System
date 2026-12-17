@@ -1,0 +1,292 @@
+
+.career-goal-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+.goal-icon {
+    width: 65px;
+    height: 65px;
+    background: #e8f0ff;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    flex-shrink: 0;
+}
+
+.goal-label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.career-goal-card h2 {
+    color: #142b52;
+    font-size: 22px;
+    margin: 7px 0;
+}
+
+.career-goal-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.roadmap-card {
+    margin-bottom: 22px;
+}
+
+.roadmap-description {
+    color: #64748b;
+    font-size: 14px;
+    margin: 15px 0 30px;
+}
+
+.roadmap-timeline {
+    position: relative;
+    padding-left: 22px;
+}
+
+.roadmap-step {
+    display: flex;
+    gap: 20px;
+    position: relative;
+    padding-bottom: 30px;
+}
+
+.roadmap-step:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: 42px;
+    bottom: 0;
+    width: 2px;
+    background: #dbe6f5;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    background: #2563eb;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    flex-shrink: 0;
+    z-index: 1;
+}
+
+.step-content {
+    flex: 1;
+    min-width: 0;
+    background: #f8faff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 22px;
+}
+
+.step-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.step-label {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.step-header h3 {
+    color: #142b52;
+    font-size: 18px;
+    margin-top: 7px;
+}
+
+.step-status {
+    background: #e8f0ff;
+    color: #2457a7;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.step-duration {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    color: #64748b;
+    font-size: 13px;
+    margin: 20px 0;
+}
+
+.step-duration strong {
+    color: #334155;
+}
+
+.step-content h4 {
+    color: #142b52;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.activities-list {
+    display: grid;
+    gap: 9px;
+}
+
+.activity-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    background: white;
+    border: 1px solid #edf0f5;
+    padding: 12px;
+    border-radius: 8px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.activity-check {
+    color: #108981;
+    font-weight: 700;
+}
+
+.no-roadmap {
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.no-roadmap-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.no-roadmap h3 {
+    color: #142b52;
+    margin-bottom: 12px;
+}
+
+.no-roadmap p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: auto;
+}
+
+.roadmap-actions {
+    margin-top: 20px;
+}
+
+.roadmap-actions a {
+    display: inline-block;
+    text-decoration: none;
+}
+
+@media (max-width: 600px) {
+    .career-goal-card {
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .roadmap-timeline {
+        padding-left: 0;
+    }
+
+    .roadmap-step {
+        gap: 12px;
+    }
+
+    .step-content {
+        padding: 15px;
+    }
+
+    .step-header {
+        align-items: flex-start;
+    }
+}
+
+.start-roadmap-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 22px;
+}
+
+.start-roadmap-card h3,
+.started-roadmap-card h3 {
+    color: #142b52;
+    margin-bottom: 8px;
+}
+
+.start-roadmap-card p,
+.started-roadmap-card p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.start-roadmap-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 22px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.start-roadmap-btn:hover {
+    background: #1d4ed8;
+}
+
+.started-roadmap-card strong {
+    display: inline-block;
+    margin-top: 12px;
+    color: #108981;
+}
+
+.complete-step-form {
+    margin-top: 18px;
+}
+
+.complete-step-btn {
+    background: #108981;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.complete-step-btn:hover {
+    background: #08766f;
+}
+
+.completed-message {
+    margin-top: 18px;
+    padding: 11px 15px;
+    background: #e8f7f1;
+    color: #108981;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}

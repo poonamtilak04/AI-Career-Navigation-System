@@ -1,0 +1,268 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile - AI Career Navigator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="dashboard-body">
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <span>✿</span>
+            <div>
+                <h3>AI Career</h3>
+                <p>Navigator</p>
+            </div>
+        </div>
+
+        
+<nav class="sidebar-menu">
+    <a href="{{ url_for('dashboard.dashboard') }}">▦ &nbsp; Dashboard</a>
+
+    <a href="{{ url_for('profile.profile_page') }}" class="selected">● &nbsp; Profile</a>
+
+    <a href="{{ url_for('resume.resume_page') }}">▤ &nbsp; Resume</a>
+
+    <a href="{{ url_for('jobs.job_recommendations') }}">▣ &nbsp; Jobs</a>
+
+    <a href="{{ url_for('applications.application_list') }}">▧ &nbsp; Applications</a>
+
+    <a href="{{ url_for('dashboard.dashboard') }}">⚙ &nbsp; Dashboard Overview</a>
+</nav>
+
+
+        <a href="/logout" class="sidebar-logout">↪ &nbsp; Logout</a>
+    </aside>
+
+    <main class="profile-main">
+
+        <div class="profile-heading">
+            <div>
+                <h1>My Profile</h1>
+                <p>Complete your profile to get better job recommendations</p>
+            </div>
+
+            <button class="edit-btn" type="button" onclick="toggleEdit()">
+                Edit Profile
+            </button>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <p class="flash-message">{{ message }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- Profile display -->
+
+        <div id="profileDisplay">
+
+            <section class="profile-card">
+                <div class="profile-top">
+                    <div class="avatar">
+                        {{ (profile.full_name[0] if profile and profile.full_name else username[0]) | upper }}
+                    </div>
+
+                    <div class="profile-identity">
+                        <h2>{{ profile.full_name if profile and profile.full_name else "Your Name" }}</h2>
+                        <p>{{ username }}</p>
+                    </div>
+
+                    <button class="small-edit" type="button" onclick="toggleEdit()">
+                        Edit Profile
+                    </button>
+                </div>
+
+                <div class="completion-heading">
+                    <strong>Profile Completion</strong>
+                    <strong>
+                        {% set completed = 1 %}
+                        {% if profile and profile.full_name %}{% set completed = completed + 1 %}{% endif %}
+                        {% if profile and profile.phone %}{% set completed = completed + 1 %}{% endif %}
+                        {% if profile and profile.location %}{% set completed = completed + 1 %}{% endif %}
+                        {% if profile and profile.target_role %}{% set completed = completed + 1 %}{% endif %}
+                        {% if education and education.degree %}{% set completed = completed + 1 %}{% endif %}
+                        {{ ((completed / 6) * 100) | int }}%
+                    </strong>
+                </div>
+
+                <div class="progress-track">
+    <div class="progress-fill"
+         data-progress="{{ ((completed / 6) * 100) | int }}">
+    </div>
+</div>
+
+                
+                </div>
+            </section>
+
+            <section class="information-card">
+                <div class="section-heading">
+                    <h3>Personal Information</h3>
+                </div>
+
+                <div class="information-grid">
+                    <div><span>Full Name</span><strong>{{ profile.full_name if profile and profile.full_name else "Not added" }}</strong></div>
+                    <div><span>Phone</span><strong>{{ profile.phone if profile and profile.phone else "Not added" }}</strong></div>
+                    <div><span>Username</span><strong>{{ username }}</strong></div>
+                    <div><span>Location</span><strong>{{ profile.location if profile and profile.location else "Not added" }}</strong></div>
+                </div>
+            </section>
+
+            <section class="information-card">
+                <div class="section-heading">
+                    <h3>Education</h3>
+                </div>
+
+                <div class="information-grid">
+                    <div><span>Degree</span><strong>{{ education.degree if education and education.degree else "Not added" }}</strong></div>
+                    <div><span>Graduation Year</span><strong>{{ education.graduation_year if education and education.graduation_year else "Not added" }}</strong></div>
+                    <div><span>College / University</span><strong>{{ education.college if education and education.college else "Not added" }}</strong></div>
+                    <div><span>Specialization</span><strong>{{ education.specialization if education and education.specialization else "Not added" }}</strong></div>
+                </div>
+            </section>
+
+            <section class="information-card">
+                <div class="section-heading">
+                    <h3>Career Preferences</h3>
+                </div>
+
+                <div class="information-grid">
+                    <div><span>Target Role</span><strong>{{ profile.target_role if profile and profile.target_role else "Not added" }}</strong></div>
+                    <div><span>Experience Level</span><strong>{{ profile.experience_level if profile and profile.experience_level else "Not added" }}</strong></div>
+                    <div><span>Career Interest</span><strong>{{ profile.career_interest if profile and profile.career_interest else "Not added" }}</strong></div>
+                    <div><span>Career Status</span><strong>{{ profile.career_status if profile and profile.career_status else "Not added" }}</strong></div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Profile editing form -->
+
+        <section class="information-card hidden" id="profileEditForm">
+
+            <div class="section-heading">
+                <h3>Edit Your Profile</h3>
+            </div>
+
+            <form method="POST" action="{{ url_for('profile.profile_page') }}">
+
+                <h3>Personal Information</h3>
+
+                <div class="information-grid">
+                    <div>
+                        <label>Full Name</label>
+                        <input type="text" name="full_name"
+                               value="{{ profile.full_name if profile else '' }}">
+                    </div>
+
+                    <div>
+                        <label>Phone</label>
+                        <input type="tel" name="phone"
+                               value="{{ profile.phone if profile else '' }}">
+                    </div>
+
+                    <div>
+                        <label>Location</label>
+                        <input type="text" name="location"
+                               value="{{ profile.location if profile else '' }}">
+                    </div>
+                </div>
+
+                <h3>Education Details</h3>
+
+                <div class="information-grid">
+                    <div>
+                        <label>Degree</label>
+                        <input type="text" name="degree"
+                               value="{{ education.degree if education else '' }}">
+                    </div>
+
+                    <div>
+                        <label>Specialization</label>
+                        <input type="text" name="specialization"
+                               value="{{ education.specialization if education else '' }}">
+                    </div>
+
+                    <div>
+                        <label>College / University</label>
+                        <input type="text" name="college"
+                               value="{{ education.college if education else '' }}">
+                    </div>
+
+                    
+<div>
+    <label>Graduation Year</label>
+    
+
+        
+<input type="date"
+       name="graduation_date"
+       value="{{ education.graduation_year|string + '-06-01' if education and education.graduation_year else '' }}">
+    
+</div>
+
+<div>
+    <label>Percentage</label>
+<input type="text"
+       name="percentage"
+       placeholder="Enter your percentage (e.g. 85.5)"
+       value="{{ education.percentage if education and education.percentage is not none else '' }}">
+</div>
+
+                </div>
+
+                <h3>Career Preferences</h3>
+
+                <div class="information-grid">
+                    <div>
+                        <label>Target Role</label>
+                        <input type="text" name="target_role"
+                               value="{{ profile.target_role if profile else '' }}">
+                    </div>
+
+                    <div>
+                        <label>Experience Level</label>
+                        <select name="experience_level">
+                            <option value="">Select</option>
+                            {% for item in ["Fresher", "Entry Level", "Experienced", "Career Break"] %}
+                                <option value="{{ item }}" {% if profile and profile.experience_level == item %}selected{% endif %}>{{ item }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label>Career Interest</label>
+                        <input type="text" name="career_interest"
+                               value="{{ profile.career_interest if profile else '' }}">
+                    </div>
+
+                    <div>
+                        <label>Career Status</label>
+                        <select name="career_status">
+                            <option value="">Select</option>
+                            {% for item in ["Student", "Looking for First Job", "Job Seeker", "Career Break", "Employed"] %}
+                                <option value="{{ item }}" {% if profile and profile.career_status == item %}selected{% endif %}>{{ item }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="edit-btn">Save Changes</button>
+                <button type="button" class="small-edit" onclick="toggleEdit()">Cancel</button>
+
+            </form>
+        </section>
+
+    </main>
+</div>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

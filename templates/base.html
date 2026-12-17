@@ -1,0 +1,198 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}AI Career Navigator{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #F8FAFC;
+            color: #1E293B;
+        }
+
+        .app-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 230px;
+            min-height: 100vh;
+            background: #1E293B;
+            color: white;
+            padding: 25px 15px;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 17px;
+            font-weight: bold;
+            text-align: center;
+            padding: 10px 5px 35px;
+            line-height: 1.5;
+        }
+
+        .brand span {
+            color: #60A5FA;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar-menu a,
+        .logout-link {
+            color: #CBD5E1;
+            text-decoration: none;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: 0.25s;
+        }
+
+        .sidebar-menu a:hover,
+        .logout-link:hover {
+            background: #334155;
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .sidebar-menu a.active {
+            background: #2563EB;
+            color: white;
+        }
+
+        .sidebar-bottom {
+            margin-top: auto;
+            padding-top: 30px;
+        }
+
+        .logout-link {
+            display: block;
+        }
+
+        .main-content {
+            flex: 1;
+            min-width: 0;
+            padding: 30px;
+        }
+
+        @media (max-width: 700px) {
+            .app-layout {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+            }
+
+            .sidebar-menu {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-content {
+                padding: 18px;
+            }
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <span>✦</span> AI Career<br>Navigator
+        </div>
+        <p style="color: yellow; font-size: 12px;">
+    Setup Status: {{ setup_complete }}
+</p>
+
+        
+<nav class="sidebar-menu">
+
+    <a href="{{ url_for('dashboard.dashboard') }}"
+       class="{% if active_page == 'dashboard' %}active{% endif %}">
+        🏠 &nbsp; Dashboard
+    </a>
+
+    <a href="{{ url_for('profile.profile_page') }}"
+       class="{% if active_page == 'profile' %}active{% endif %}">
+        👤 &nbsp; Profile
+    </a>
+
+    {% if setup_complete %}
+
+        <a href="{{ url_for('resume.resume_page') }}"
+           class="{% if active_page == 'resume' %}active{% endif %}">
+            📄 &nbsp; Resume
+        </a>
+
+        <a href="{{ url_for('jobs.job_recommendations') }}"
+           class="{% if active_page == 'jobs' %}active{% endif %}">
+            💼 &nbsp; Jobs
+        </a>
+
+        <a href="{{ url_for('jobs.job_recommendations') }}"
+           class="{% if active_page == 'skill_gap' %}active{% endif %}">
+            📊 &nbsp; Skill Gap
+        </a>
+
+        <a href="{{ url_for('jobs.job_recommendations') }}"
+           class="{% if active_page == 'roadmap' %}active{% endif %}">
+            🎓 &nbsp; Roadmap
+        </a>
+
+        <a href="{{ url_for('applications.application_list') }}"
+           class="{% if active_page == 'applications' %}active{% endif %}">
+            📋 &nbsp; Applications
+        </a>
+
+    {% endif %}
+
+</nav>
+
+
+        <div class="sidebar-bottom">
+            {% if session.get('user_id') %}
+                <a class="logout-link" href="{{ url_for('auth.logout') }}">
+                    ↪ &nbsp; Logout
+                </a>
+            {% endif %}
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+        {% block content %}{% endblock %}
+    </main>
+
+</div>
+
+{% block extra_scripts %}{% endblock %}
+
+</body>
+</html>
